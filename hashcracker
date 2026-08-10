@@ -1,0 +1,16 @@
+import hashlib
+
+# This script reads passwords from the "rockyou.txt" file, hashes each password using SHA-256, and compares the hashed value to a specific target hash. If a match is found, it prints the corresponding password and stops the search.
+
+#To use this script, ensure that the "rockyou.txt" file is in the same directory as this script. The target hash can be modified to search for different passwords.
+
+with open("rockyou.txt", "r", encoding="latin-1") as file:
+    for line in file:
+        password = line.strip()
+        hashed_password = hashlib.sha256(password.encode()) #change this line to use a different hashing algorithm if needed (e.g., hashlib.md5, hashlib.sha1, etc.)
+        print(password.encode())
+        
+        if hashed_password.hexdigest() == "916e8c4f79b25028c9e467f1eb8eee6d6bbdff965f9928310ad30a8d88697745":  #change this string to the target hash you want to search for
+            print(f"Password found: {password}")
+            break
+    
